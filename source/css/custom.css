@@ -1,0 +1,91 @@
+/* ============ 首页动态背景：极光流光 ============ */
+
+#page-header.full_page {
+  position: relative;
+  overflow: hidden;
+  background-color: #0b1c2e;
+}
+
+/* 极光层：由 custom.js 注入的真实 DOM，位于内容与遮罩之间 */
+#page-header.full_page > .aurora-layer {
+  position: absolute;
+  top: -30%;
+  left: -30%;
+  width: 160%;
+  height: 160%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(36% 40% at 24% 28%, rgba(96, 178, 255, 0.85), transparent 70%),
+    radial-gradient(40% 42% at 78% 20%, rgba(168, 118, 255, 0.75), transparent 70%),
+    radial-gradient(42% 46% at 56% 88%, rgba(255, 122, 186, 0.65), transparent 70%),
+    radial-gradient(30% 34% at 70% 64%, rgba(72, 240, 214, 0.55), transparent 70%),
+    radial-gradient(34% 38% at 16% 80%, rgba(88, 140, 255, 0.65), transparent 70%);
+  filter: blur(48px) saturate(150%);
+  -webkit-animation: aurora-drift 24s ease-in-out infinite alternate;
+  animation: aurora-drift 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* 主题遮罩层保留，压在极光之上、内容之下 */
+#page-header.full_page::before {
+  z-index: 1;
+}
+
+/* 内容层在最上 */
+#page-header.full_page > #nav,
+#page-header.full_page #site-info,
+#page-header.full_page #scroll-down {
+  position: relative;
+  z-index: 3;
+}
+
+#page-header.full_page #site-title {
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
+  letter-spacing: 0.06em;
+}
+
+#page-header.full_page #site-subtitle {
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+}
+
+@-webkit-keyframes aurora-drift {
+  0% {
+    -webkit-transform: translate3d(-6%, -3%, 0) scale(1.05) rotate(0deg);
+    transform: translate3d(-6%, -3%, 0) scale(1.05) rotate(0deg);
+  }
+  50% {
+    -webkit-transform: translate3d(5%, 4%, 0) scale(1.12) rotate(4deg);
+    transform: translate3d(5%, 4%, 0) scale(1.12) rotate(4deg);
+  }
+  100% {
+    -webkit-transform: translate3d(-4%, 6%, 0) scale(1.06) rotate(-3deg);
+    transform: translate3d(-4%, 6%, 0) scale(1.06) rotate(-3deg);
+  }
+}
+
+@keyframes aurora-drift {
+  0% {
+    -webkit-transform: translate3d(-6%, -3%, 0) scale(1.05) rotate(0deg);
+    transform: translate3d(-6%, -3%, 0) scale(1.05) rotate(0deg);
+  }
+  50% {
+    -webkit-transform: translate3d(5%, 4%, 0) scale(1.12) rotate(4deg);
+    transform: translate3d(5%, 4%, 0) scale(1.12) rotate(4deg);
+  }
+  100% {
+    -webkit-transform: translate3d(-4%, 6%, 0) scale(1.06) rotate(-3deg);
+    transform: translate3d(-4%, 6%, 0) scale(1.06) rotate(-3deg);
+  }
+}
+
+[data-theme='dark'] #page-header.full_page > .aurora-layer {
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #page-header.full_page > .aurora-layer {
+    -webkit-animation: none;
+    animation: none;
+  }
+}
